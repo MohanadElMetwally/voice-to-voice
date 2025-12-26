@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import ORJSONResponse
 
-from voice_to_voice.api.chat import router
+from voice_to_voice.api.main import api_router
 from voice_to_voice.core.config import settings
 
 app = FastAPI(
@@ -20,4 +20,4 @@ app.add_middleware(
     allow_credentials=True,
 )
 
-app.include_router(router, prefix=settings.API_V1_STR)
+app.include_router(api_router, prefix=settings.API_V1_STR)
