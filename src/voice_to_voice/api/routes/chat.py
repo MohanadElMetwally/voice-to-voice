@@ -11,8 +11,8 @@ from voice_to_voice.services.chat.chat_service import ChatService
 router = APIRouter()
 
 
-@router.websocket("/chat")
-async def start_chat_ws(
+@router.websocket("/")
+async def start_chat(
     websocket: WebSocket,
 ) -> None:
     await websocket.accept()
